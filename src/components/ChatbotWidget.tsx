@@ -87,10 +87,10 @@ export default function ChatbotWidget() {
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.8, y: 20, originX: 1, originY: 1 }}
+            initial={{ opacity: 0, scale: 0.9, y: 20, transformOrigin: "bottom right" }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.8, y: 20 }}
-            transition={{ type: "spring", stiffness: 300, damping: 25 }}
+            exit={{ opacity: 0, scale: 0.9, y: 20 }}
+            transition={{ type: "spring", stiffness: 400, damping: 30 }}
             className="fixed bottom-24 right-4 md:right-6 z-50 w-[340px] max-w-[calc(100vw-32px)] rounded-2xl overflow-hidden shadow-2xl border border-white/10"
             style={{ background: "#111" }}
             role="dialog"
@@ -121,27 +121,32 @@ export default function ChatbotWidget() {
 
             {/* Messages */}
             <div className="h-72 overflow-y-auto px-4 py-4 flex flex-col gap-3 scroll-smooth">
-              {messages.map((msg) => (
-                <div
-                  key={msg.id}
-                  className={`flex ${msg.type === "user" ? "justify-end" : "justify-start"}`}
-                >
-                  {msg.type === "bot" && (
-                    <div className="w-6 h-6 bg-[#D62828]/20 rounded-full flex items-center justify-center mr-2 mt-1 flex-shrink-0">
-                      <Bot size={12} className="text-[#D62828]" />
-                    </div>
-                  )}
-                  <div
-                    className={`max-w-[80%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
-                      msg.type === "user"
-                        ? "bg-[#D62828] text-white rounded-tr-sm"
-                        : "bg-[#1a1a1a] text-white rounded-tl-sm border border-white/5"
-                    }`}
+              <AnimatePresence initial={false}>
+                {messages.map((msg) => (
+                  <motion.div
+                    key={msg.id}
+                    initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                    className={`flex ${msg.type === "user" ? "justify-end" : "justify-start"}`}
                   >
-                    {msg.text}
-                  </div>
-                </div>
-              ))}
+                    {msg.type === "bot" && (
+                      <div className="w-6 h-6 bg-[#D62828]/20 rounded-full flex items-center justify-center mr-2 mt-1 flex-shrink-0">
+                        <Bot size={12} className="text-[#D62828]" />
+                      </div>
+                    )}
+                    <div
+                      className={`max-w-[80%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
+                        msg.type === "user"
+                          ? "bg-[#D62828] text-white rounded-tr-sm"
+                          : "bg-[#1a1a1a] text-white rounded-tl-sm border border-white/5"
+                      }`}
+                    >
+                      {msg.text}
+                    </div>
+                  </motion.div>
+                ))}
+              </AnimatePresence>
 
               {/* Typing indicator */}
               {isTyping && (

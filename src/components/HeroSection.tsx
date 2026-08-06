@@ -6,6 +6,16 @@ import { gsap } from "gsap";
 import { ArrowRight, MessageCircle, ChevronDown } from "lucide-react";
 import { BRANCHES, FACEBOOK_URL, WHATSAPP_MESSAGE, BRAND } from "@/lib/config";
 import { formatWhatsAppUrl } from "@/lib/utils";
+import MagneticButton from "./MagneticButton";
+
+const MARQUEE_ITEMS = [
+  "⚽ FOOTBALL SHOES",
+  "🏆 NATIONWIDE DELIVERY",
+  "👕 JERSEYS",
+  "📍 3 KARACHI BRANCHES",
+  "⭐ 51K+ FOLLOWERS",
+  "🥅 GOALKEEPER GLOVES",
+];
 
 export default function HeroSection() {
   const heroRef = useRef<HTMLDivElement>(null);
@@ -17,6 +27,7 @@ export default function HeroSection() {
   const statsBarRef = useRef<HTMLDivElement>(null);
 
   const waUrl = formatWhatsAppUrl(BRANCHES[0].whatsapp, WHATSAPP_MESSAGE);
+  const marqueeRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -69,6 +80,20 @@ export default function HeroSection() {
         gsap.set(bgRef.current, { y: scroll * 0.3 });
       };
       window.addEventListener("scroll", handleScroll, { passive: true });
+      // Marquee animation
+      if (marqueeRef.current) {
+        const marqueeContent = marqueeRef.current.children[0] as HTMLElement;
+        const clone = marqueeContent.cloneNode(true) as HTMLElement;
+        marqueeRef.current.appendChild(clone);
+
+        gsap.to(marqueeRef.current.children, {
+          xPercent: -100,
+          repeat: -1,
+          duration: 30,
+          ease: "linear",
+        });
+      }
+
       return () => window.removeEventListener("scroll", handleScroll);
     }, heroRef);
 
@@ -146,24 +171,28 @@ export default function HeroSection() {
 
           {/* CTA Buttons */}
           <div ref={ctaRef} className="opacity-0 flex flex-wrap gap-5 mb-16">
-            <a
-              href={waUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              id="hero-whatsapp-btn"
-              className="btn-primary gap-2 text-sm md:text-base"
-            >
-              <MessageCircle size={18} />
-              WhatsApp Us
-            </a>
-            <a
-              href="#categories"
-              id="hero-explore-btn"
-              className="btn-outline gap-2 text-sm md:text-base"
-            >
-              Explore Products
-              <ArrowRight size={18} />
-            </a>
+            <MagneticButton>
+              <a
+                href={waUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                id="hero-whatsapp-btn"
+                className="btn-primary gap-2 text-sm md:text-base"
+              >
+                <MessageCircle size={18} />
+                WhatsApp Us
+              </a>
+            </MagneticButton>
+            <MagneticButton>
+              <a
+                href="#categories"
+                id="hero-explore-btn"
+                className="btn-outline gap-2 text-sm md:text-base"
+              >
+                Explore Products
+                <ArrowRight size={18} />
+              </a>
+            </MagneticButton>
           </div>
 
           {/* Quick Stats Bar */}
@@ -197,8 +226,23 @@ export default function HeroSection() {
         <ChevronDown size={16} className="text-[#AAAAAA] animate-bounce" />
       </div>
 
-      {/* Bottom gradient fade */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#0A0A0A] to-transparent z-10" />
+      {/* Bottom gradient fade & Marquee */}
+      <div className="absolute bottom-0 left-0 right-0 z-20">
+        <div className="h-32 bg-gradient-to-t from-[#0A0A0A] to-transparent pointer-events-none" />
+        
+        {/* Infinite Marquee */}
+        <div className="relative bg-[#D62828] py-3 overflow-hidden border-t border-y-[#ff3333]/30">
+          <div ref={marqueeRef} className="flex whitespace-nowrap">
+            <div className="flex shrink-0 items-center gap-10 px-5">
+              {MARQUEE_ITEMS.map((item, idx) => (
+                <span key={idx} className="font-heading text-xl text-white tracking-widest uppercase">
+                  {item}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

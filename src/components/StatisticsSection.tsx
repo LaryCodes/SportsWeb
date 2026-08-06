@@ -35,7 +35,7 @@ function AnimatedCounter({
         gsap.to(obj, {
           val: target,
           duration,
-          ease: "power2.out",
+          ease: "power3.out",
           onUpdate: () => {
             setCount(Math.round(obj.val));
           },

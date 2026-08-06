@@ -4,13 +4,36 @@ import Link from "next/link";
 import { BRANCHES, FACEBOOK_URL, WHATSAPP_MESSAGE, BRAND } from "@/lib/config";
 import { formatWhatsAppUrl } from "@/lib/utils";
 import { Phone, MessageCircle, MapPin, Clock } from "lucide-react";
+import MagneticButton from "./MagneticButton";
 
 export default function Footer() {
   const waUrl = formatWhatsAppUrl(BRANCHES[0].whatsapp, WHATSAPP_MESSAGE);
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#050505] border-t border-white/5">
+    <footer className="bg-[#050505] border-t border-white/5 overflow-hidden">
+      {/* Animated Trust Strip */}
+      <div className="bg-[#111] py-3 border-b border-white/5 relative flex overflow-hidden">
+        <div className="flex whitespace-nowrap animate-marquee">
+          <div className="flex shrink-0 items-center gap-12 px-6">
+            {[
+              "✓ 51K+ Followers",
+              "✓ 3 Karachi Branches",
+              "✓ Nationwide Delivery",
+              "✓ Trusted Sports Retailer",
+              "✓ 51K+ Followers",
+              "✓ 3 Karachi Branches",
+              "✓ Nationwide Delivery",
+              "✓ Trusted Sports Retailer",
+            ].map((text, i) => (
+              <span key={i} className="text-[#AAAAAA] text-xs font-bold uppercase tracking-widest">
+                {text}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+
       {/* Main footer */}
       <div className="container-max px-5 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
@@ -29,29 +52,33 @@ export default function Footer() {
               Karachi&apos;s premier sports retailer. Trusted by 51,000+ customers. Football shoes, jerseys, kits & more.
             </p>
             {/* Social links */}
-            <div className="flex gap-3">
-              <a
-                href={FACEBOOK_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                id="footer-facebook-btn"
-                className="w-9 h-9 bg-[#1877F2]/20 hover:bg-[#1877F2]/40 rounded-lg flex items-center justify-center transition-colors"
-                aria-label="Visit Facebook"
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="#1877F2">
-                  <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
-                </svg>
-              </a>
-              <a
-                href={waUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                id="footer-whatsapp-btn"
-                className="w-9 h-9 bg-[#25D366]/20 hover:bg-[#25D366]/40 rounded-lg flex items-center justify-center transition-colors"
-                aria-label="WhatsApp"
-              >
-                <MessageCircle size={16} className="text-[#25D366]" />
-              </a>
+            <div className="flex gap-4">
+              <MagneticButton>
+                <a
+                  href={FACEBOOK_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  id="footer-facebook-btn"
+                  className="w-10 h-10 bg-[#1877F2]/20 hover:bg-[#1877F2]/40 rounded-full flex items-center justify-center transition-colors"
+                  aria-label="Visit Facebook"
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="#1877F2">
+                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                  </svg>
+                </a>
+              </MagneticButton>
+              <MagneticButton>
+                <a
+                  href={waUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  id="footer-whatsapp-btn"
+                  className="w-10 h-10 bg-[#25D366]/20 hover:bg-[#25D366]/40 rounded-full flex items-center justify-center transition-colors"
+                  aria-label="WhatsApp"
+                >
+                  <MessageCircle size={18} className="text-[#25D366]" />
+                </a>
+              </MagneticButton>
             </div>
           </div>
 
